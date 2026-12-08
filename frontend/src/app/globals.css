@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-display: "Space Grotesk";
+  --font-sans: "Plus Jakarta Sans";
+  --font-mono: "JetBrains Mono";
+  --sx-bg: #07090d;
+  --sx-surface-1: #0d121a;
+  --sx-surface-2: #131a25;
+  --sx-surface-3: #1b2433;
+  --sx-border: rgba(255, 255, 255, 0.09);
+  --sx-border-strong: rgba(255, 255, 255, 0.18);
+  --sx-text: #f4f7fb;
+  --sx-text-muted: #9aa7b8;
+  --sx-accent: #c4ff0e;
+  --sx-accent-ink: #07090d;
+  --sx-sky: #38bdf8;
+  --sx-amber: #f59e0b;
+  --sx-rose: #f43f5e;
+  --sx-violet: #a78bfa;
+  --sx-emerald: #10b981;
+  accent-color: #c4ff0e;
+  scrollbar-color: #2f3b4e #0d121a;
+  scrollbar-width: auto;
+}
+
+@layer base {
+  html {
+    background-color: var(--sx-bg);
+    color: var(--sx-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    background-color: var(--sx-bg);
+    color: var(--sx-text);
+    overflow-x: hidden;
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(196, 255, 14, 0.25);
+    color: #f4f7fb;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--sx-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Visually hidden utility adhering to accessibility guide */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> modal scroll containment & backdrop styling */
+dialog.sx-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-block-size: min(90dvh, 720px);
+  max-inline-size: min(94dvw, 560px);
+  background: var(--sx-surface-1);
+  color: var(--sx-text);
+  border: 1px solid var(--sx-border-strong);
+  border-radius: 1rem;
+  padding: 0;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+}
+
+dialog.sx-dialog::backdrop {
+  background: rgba(3, 5, 9, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native [popover="manual"] toast notification container pinned cleanly top-right below navbar */
+.sx-toast-region {
+  position: fixed;
+  inset-block-start: 4.75rem;
+  inset-inline-start: auto;
+  inset-block-end: auto;
+  inset-inline-end: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  inline-size: min(92dvw, 23rem);
+  max-inline-size: min(92dvw, 23rem);
+  pointer-events: none;
+}
+
+.sx-toast-region:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.sx-toast-item {
+  pointer-events: auto;
+  background: var(--sx-surface-2);
+  color: var(--sx-text);
+  border: 1px solid var(--sx-border-strong);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.75);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .sx-toast-item:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+/* Form post-interaction validation styling (inside @layer components so Tailwind padding utilities like pl-10 win) */
+@layer components {
+  .sx-input {
+    font: inherit;
+    font-size: max(1rem, 1em);
+    min-block-size: 48px;
+    inline-size: 100%;
+    background-color: var(--sx-surface-2);
+    color: var(--sx-text);
+    border: 1px solid var(--sx-border-strong);
+    border-radius: 0.625rem;
+    padding: 0.65rem 0.9rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+}
+
+.sx-input::placeholder {
+  color: #64748b;
+}
+
+.sx-input:not(input[type="range"]):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--sx-rose);
+  background-color: color-mix(in oklab, var(--sx-rose) 8%, var(--sx-surface-2));
+}
+
+.sx-input:not(input[type="range"]):is(:user-valid, .user-valid-fallback) {
+  border-color: color-mix(in oklab, var(--sx-emerald) 65%, var(--sx-border-strong));
+}
+
+/* Semantic Skeleton Loading Pattern */
+.skeleton[aria-busy="true"] {
+  --skeleton-tone: color-mix(in oklab, var(--sx-text) 9%, var(--sx-surface-2));
+  --skeleton-highlight: color-mix(in oklab, var(--sx-text) 16%, var(--sx-surface-2));
+}
+
+.skeleton[aria-busy="true"] .sk-block {
+  color: transparent !important;
+  user-select: none;
+  background-color: var(--skeleton-tone);
+  border-radius: 0.5rem;
+  border-color: transparent !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton[aria-busy="true"] .sk-block {
+    background-image: linear-gradient(
+      110deg,
+      transparent 20%,
+      var(--skeleton-highlight) 48%,
+      transparent 75%
+    );
+    background-size: 220% 100%;
+    animation: sx-shimmer 1.8s linear infinite;
+  }
+
+  @keyframes sx-shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .skeleton[aria-busy="true"] {
+    --skeleton-tone: GrayText;
+    --skeleton-highlight: GrayText;
+  }
+  .skeleton[aria-busy="true"] .sk-block {
+    forced-color-adjust: none;
+  }
+}
+
+/* Responsive Data Table container */
+.sx-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75dvh);
+  container-type: inline-size;
+  border: 1px solid var(--sx-border);
+  border-radius: 0.875rem;
+  background: var(--sx-surface-1);
+}
+
+.sx-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+
+.sx-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--sx-surface-2);
+}
+
+.sx-table th {
+  text-wrap: balance;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sx-text-muted);
+  padding: 0.75rem 0.875rem;
+  border-block-end: 1px solid var(--sx-border);
+}
+
+.sx-table td {
+  padding: 0.75rem 0.875rem;
+  border-block-end: 1px solid var(--sx-border);
+  font-size: 0.875rem;
+}
+
+@container (width < 680px) {
+  .sx-table,
+  .sx-table thead,
+  .sx-table tbody,
+  .sx-table tr,
+  .sx-table th,
+  .sx-table td {
+    display: block;
+  }
+
+  .sx-table thead {
+    display: none;
+  }
+
+  .sx-table tr {
+    margin: 0.75rem;
+    border: 1px solid var(--sx-border);
+    border-radius: 0.75rem;
+    background: var(--sx-surface-2);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .sx-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0.5rem 0.25rem;
+    text-align: end;
+  }
+
+  .sx-table td:last-child {
+    border-block-end: 0;
+  }
+
+  .sx-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sx-text-muted);
+    text-align: start;
+    flex-shrink: 0;
+  }
+}
+
+/* Subtle architectural grid background */
+.sx-arena-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Print optimization for downloadable/printable ticket view */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #090d16 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

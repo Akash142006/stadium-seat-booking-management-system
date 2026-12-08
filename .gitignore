@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js / TypeScript / Build Artifacts
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & Secrets (Keep .env.example templates only)
+.env
+.env.*
+!.env.example
+
+# Local Databases, Dumps & Logs
+.pgdata/
+*.log
+*.dump
+*.sql.gz
+*.sqlite
+npm-debug.log*
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

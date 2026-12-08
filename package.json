@@ -1,0 +1,16 @@
+{
+  "name": "stadiumx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StadiumX — Premium Stadium Seat Booking & Management Platform",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "migrate": "npm --prefix backend run migrate",
+    "seed": "npm --prefix backend run seed",
+    "test:backend": "npm --prefix backend test",
+    "lint:frontend": "npm --prefix frontend run lint"
+  }
+}
