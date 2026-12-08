@@ -83,9 +83,9 @@ sequenceDiagram
         A->>API: POST /api/bookings/hold [N-VIP-A1]
         B->>API: POST /api/bookings/hold [N-VIP-A1]
     end
-    API->>PG: Tx A: BEGIN; SELECT ... FROM event_seats ORDER BY seat_id ASC FOR UPDATE
-    API->>PG: Tx B: BEGIN; SELECT ... FROM event_seats ORDER BY seat_id ASC FOR UPDATE
-    Note over PG: Tx A holds row lock; Tx B waits for Tx A commit
+    API->>PG: Tx A: BEGIN -> SELECT ... FROM event_seats ORDER BY seat_id ASC FOR UPDATE
+    API->>PG: Tx B: BEGIN -> SELECT ... FROM event_seats ORDER BY seat_id ASC FOR UPDATE
+    Note over PG: Tx A holds row lock while Tx B waits for Tx A commit
     PG-->>API: Tx A verifies available -> writes seat_hold -> status='held' -> COMMIT
     API-->>A: 201 Created (8-minute hold locked)
     Note over PG: Tx B resumes and sees updated committed state (status='held', expires_at > NOW())

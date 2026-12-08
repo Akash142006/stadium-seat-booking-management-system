@@ -19,9 +19,9 @@ sequenceDiagram
         U1->>API: POST /api/bookings/hold [N-VIP-A1]
         U2->>API: POST /api/bookings/hold [N-VIP-A1]
     end
-    API->>DB: Tx1: BEGIN; SELECT ... FROM event_seats WHERE ... ORDER BY seat_id ASC FOR UPDATE
-    API->>DB: Tx2: BEGIN; SELECT ... FROM event_seats WHERE ... ORDER BY seat_id ASC FOR UPDATE
-    Note over DB: Tx1 acquires exclusive row lock; Tx2 blocks waiting for Tx1
+    API->>DB: Tx1: BEGIN -> SELECT ... FROM event_seats WHERE ... ORDER BY seat_id ASC FOR UPDATE
+    API->>DB: Tx2: BEGIN -> SELECT ... FROM event_seats WHERE ... ORDER BY seat_id ASC FOR UPDATE
+    Note over DB: Tx1 acquires exclusive row lock while Tx2 blocks waiting for Tx1
     DB-->>API: Tx1 sees status = 'available' -> creates seat_hold -> status = 'held' -> COMMIT
     API-->>U1: 201 Created (Hold locked for 8:00)
     Note over DB: Tx2 wakes up with post-commit row state
